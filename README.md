@@ -1,6 +1,6 @@
 # Shop Tools
 
-**Free tools for online shop owners. Check a product page for SEO and AEO, check if your titles fit Etsy, eBay and Google (one title or a whole list), check your 13 Etsy tags, write alt text for your product photos, make clean URL handles, and see your real profit per sale.**
+**Free tools for online shop owners. Check a product page for SEO and AEO, check if your titles fit Etsy, eBay and Google (one title or a whole list), check your 13 Etsy tags, write alt text for your product photos, make clean URL handles, preview your page in Google with a meta description checker, and see your real profit per sale.**
 
 **Live demo:** https://legacyroar7-maker.github.io/shop-tools/
 
@@ -121,7 +121,7 @@ How to use it with your shop:
 
 Good alt text helps people who cannot see the photo, and gives search engines and AI tools clear words about your product. It does not promise a higher ranking. Limits come from Shopify's and Etsy's help pages, and platforms change their rules, so check them too.
 
-### 6. URL handle maker (new)
+### 6. URL handle maker
 The handle is the end of a page link: yourshop.com/products/**sage-green-coffee-mug**. Shopify builds it from your first product name, so it often stays long, messy or full of sales words like "new" or "sale" long after the sale ends.
 
 Type a product or collection name. You get a clean handle as you type:
@@ -175,7 +175,58 @@ Writing a collection page too? Use the free **[Collection pages prompts](https:/
 
 A clean handle makes a link easier to read, share and trust, and gives search engines and AI tools clear words about the page. It does not promise a higher ranking. Shopify's menu names and rules can change, so check its help pages too.
 
-### 7. Profit calculator
+### 7. Meta description checker with Google preview (new)
+The SEO title and meta description are the two lines people see about your page in Google. Shopify fills them from the product name and the first lines of the description, so they are often too long, cut off in the middle, or full of the same word.
+
+Type your SEO title and meta description. You see how the result may look **on a computer and on a phone**, as you type:
+
+| What you see | What it means |
+|---|---|
+| Character counts | SEO title out of about 60, meta description out of about 155. |
+| Width on screen | Google cuts by width, not by a fixed count. W and M take more space than i or l. The tool measures the width: about 600 px for the title, about 920 px for the description. |
+| Cut-off point | The preview ends with "..." where Google may cut. The checks show the exact words that would be lost. |
+| Search words in bold | Type the words a buyer searches for. Matching words show in bold, as Google often does. |
+
+Each title and description is checked:
+
+| Check | What it flags | Colour |
+|---|---|---|
+| Too long | Over 60 or 155 characters. Shows the words that would be lost. | Red |
+| Too wide | Under the character limit, but wide letters may still get it cut. | Gold: a tip |
+| Empty | No SEO title or no meta description. Google then writes its own from the page. | Red |
+| Too short | Title under 30 or description under 70 characters. Room for one more real fact. | Gold: a tip |
+| Keyword stuffing | The same word 3 times or more across title and description. | Red |
+| Search words | Missing from the title, missing from the description, or late in the title. | Gold: a tip |
+| Repeats the title | The description says the title again instead of adding facts. | Gold: a tip |
+| CAPITALS, sales words, "!!!" | "BEST", "buy now", "cheapest" and many exclamation marks. They say nothing about the product. | Gold: a tip |
+| No real fact | No number like size, amount or delivery time. Buyers and AI tools look for clear facts. | Gold: a tip |
+
+Demo with made-up brand Fernmoor (search words: sage green coffee mug):
+
+| | SEO title | Meta description |
+|---|---|---|
+| Needs work | BEST Coffee Mug \| Coffee Mug Gift \| Handmade Ceramic Coffee Mug in Sage Green \| Fernmoor (88 characters) | Buy now!!! The best coffee mug for coffee lovers. Our handmade coffee mug is the perfect gift. Shop our coffee mug collection today... (198 characters) |
+| Fixed | Sage Green Coffee Mug, Stoneware, 350 ml \| Fernmoor (51 characters) | Handmade stoneware coffee mug in a speckled sage green glaze. Holds 350 ml. Dishwasher and microwave safe. Made to order in 5 to 7 days. (136 characters) |
+
+The fixed version puts the product first, uses each search word once, and gives real facts: size, material, care and timing.
+
+How to use it with your shop:
+
+1. Open the live page and pick the **Meta description checker** tab.
+2. Paste the SEO title and meta description you have now. Add the page link, shop name and the words buyers search for.
+3. Fix the red checks first. Then look at the preview on **Computer** and **Phone**.
+4. Press **Copy title** and **Copy description**.
+5. In Shopify, open the product or collection, go to "Search engine listing", click the pencil, paste them into "Page title" and "Meta description" and save. Home page: Online Store, Preferences.
+
+On Etsy, eBay, Vinted and Depop there is no meta description box. Search engines use your title and the start of your description, so put the key facts in the first sentence.
+
+Need ideas for what to write? The free **[Product page checker](#1-product-page-checker-seo--aeo)** checks the whole page, and the **[Fix my listing prompts](https://github.com/legacyroar7-maker/ai-prompts#12-fix-my-listing)** help you shorten a title to a limit.
+
+![Meta description checker with Google preview](preview-meta.png)
+
+Google may show a different title or description than the one you wrote, often text from the page that matches the search. This tool shows how your own text may look. It does not promise a higher ranking or more clicks. Limits are guides from how Google shows results today, and they can change.
+
+### 8. Profit calculator
 Type your product cost, shipping, packaging, ads and fees. You get:
 
 - Profit per sale and margin

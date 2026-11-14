@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop Tools | Product Page Checker, Title and Tag Checkers, Alt Text Helper, URL Handle Maker, Profit Calculator</title>
-<meta name="description" content="Free tools for online shop owners: check a product page for SEO and AEO, check if titles fit Etsy, eBay and Google (one or many at once), check your 13 Etsy tags, write alt text for product photos, make clean URL handles, and work out your real profit per sale.">
+<title>Shop Tools | Product Page Checker, Title and Tag Checkers, Alt Text Helper, URL Handle Maker, Google Preview, Profit Calculator</title>
+<meta name="description" content="Free tools for online shop owners: check a product page for SEO and AEO, check if titles fit Etsy, eBay and Google (one or many at once), check your 13 Etsy tags, write alt text for product photos, make clean URL handles, preview your page in Google, and work out your real profit per sale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -115,6 +115,24 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
 .hmono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
 .htable{min-width:760px}
 .htable td.bt{width:26%}
+.gp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-family:Arial,Helvetica,sans-serif;color:#202124}
+.gp .site{display:flex;align-items:center;gap:10px;min-width:0}
+.gp .fav{width:28px;height:28px;border-radius:50%;background:#F1F3F4;border:1px solid #DADCE0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#5f6368;flex:none}
+.gp .sn{font-size:14px;line-height:20px;color:#202124;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp .su{font-size:12px;line-height:18px;color:#4d5156;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp .gt{font-size:20px;line-height:26px;color:#1a0dab;margin:6px 0 3px;font-weight:400}
+.gp .gd{font-size:14px;line-height:22px;color:#4d5156;word-wrap:break-word}
+.gp .gd b{color:#202124;font-weight:700}
+.gp.desk{width:600px;max-width:none}
+.gp.desk .gt{white-space:nowrap;overflow:hidden}
+.gp.mob{width:100%;max-width:380px}
+.gp.mob .gt{font-size:18px;line-height:24px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gp.mob .gd{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gpwrap{overflow-x:auto;padding-bottom:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 12px}
+.seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--char);padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--char);color:var(--cream)}
+.lim .sub2{font-size:12px;color:var(--taupe);margin-top:-2px}
 @media (max-width:640px){.shots{grid-template-columns:1fr}}
 @media (max-width:640px){
   .btable{min-width:0}
@@ -136,7 +154,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
   <div class="wrap">
     <div class="eyebrow">Shop Tools &middot; by Tuli, Satin &amp; Scale</div>
     <h1>Make every product page<br>easy to find and worth selling.</h1>
-    <p class="lead">Seven free tools for online shop owners. Check a product page for SEO and AEO, then copy ready-made schema code. See if your titles fit Etsy, eBay and Google, one at a time or a whole list at once. Check your 13 Etsy tags. Write alt text for your product photos. Make clean URL handles for products and collections. Or work out your real profit before you set a price. Everything runs in your browser. Nothing is sent anywhere.</p>
+    <p class="lead">Eight free tools for online shop owners. Check a product page for SEO and AEO, then copy ready-made schema code. See if your titles fit Etsy, eBay and Google, one at a time or a whole list at once. Check your 13 Etsy tags. Write alt text for your product photos. Make clean URL handles for products and collections. See how your page may look in Google, with title and meta description checks. Or work out your real profit before you set a price. Everything runs in your browser. Nothing is sent anywhere.</p>
     <nav class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="checker">Product page checker</button>
       <button role="tab" aria-selected="false" data-tab="titles">Title checker</button>
@@ -144,6 +162,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
       <button role="tab" aria-selected="false" data-tab="tags">Etsy tag checker</button>
       <button role="tab" aria-selected="false" data-tab="alt">Alt text helper</button>
       <button role="tab" aria-selected="false" data-tab="handle">URL handle maker</button>
+      <button role="tab" aria-selected="false" data-tab="meta">Meta description checker</button>
       <button role="tab" aria-selected="false" data-tab="profit">Profit calculator</button>
     </nav>
   </div>
@@ -467,6 +486,62 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
   </div>
 </section>
 
+<!-- TOOL 8: meta description checker with Google preview -->
+<section id="meta" hidden>
+  <div class="grid">
+    <div class="card">
+      <h2>See your page in Google</h2>
+      <p class="sub">Type the SEO title and meta description of a product or collection page. You see how the result may look on a computer and on a phone, with live counts. It updates as you type.</p>
+      <label for="mTitle">SEO title <small>(Shopify: "Page title")</small></label>
+      <input id="mTitle" placeholder="Handmade Sage Green Coffee Mug, 350 ml Stoneware | Fernmoor">
+      <label for="mDesc">Meta description</label>
+      <textarea id="mDesc" style="min-height:110px" placeholder="What it is, who it is for and 1 or 2 real facts, like size, material or delivery time."></textarea>
+      <div class="row">
+        <div><label for="mUrl">Page link <small>(optional)</small></label><input id="mUrl" placeholder="yourshop.com/products/sage-green-mug"></div>
+        <div><label for="mSite">Shop name <small>(optional)</small></label><input id="mSite" placeholder="Fernmoor"></div>
+      </div>
+      <label for="mKey">Search words a buyer types <small>(optional)</small></label>
+      <input id="mKey" placeholder="sage green coffee mug">
+      <div class="btns">
+        <button class="btn" id="mExBad">Example: needs work</button>
+        <button class="btn ghost" id="mExGood">Example: fixed</button>
+        <button class="btn ghost" id="mCopyT">Copy title</button>
+        <button class="btn ghost" id="mCopyD">Copy description</button>
+        <button class="btn ghost" id="mClear">Clear</button>
+      </div>
+      <p class="note">Limits used: SEO title about 60 characters and about 600 pixels wide, meta description about 155 characters and about 920 pixels wide. Google cuts by width on the screen, not by a fixed count, so wide letters like W and M use more space than i or l. These are guides. Google may also show a different title or description than the one you wrote, often text from the page that matches the search.</p>
+    </div>
+    <div>
+      <div class="card">
+        <h3>How it may look in Google</h3>
+        <div class="seg" role="group" aria-label="Preview size">
+          <button type="button" id="mDeskBtn" aria-pressed="true">Computer</button>
+          <button type="button" id="mMobBtn" aria-pressed="false">Phone</button>
+        </div>
+        <div class="gpwrap" id="mWrap"><div class="gp desk" id="mPrev">
+          <div class="site"><div class="fav" id="mFav">Y</div><div style="min-width:0"><div class="sn" id="mSn">yourshop.com</div><div class="su" id="mSu">https://yourshop.com</div></div></div>
+          <div class="gt" id="mGt">Your SEO title shows here</div>
+          <div class="gd" id="mGd">Your meta description shows here.</div>
+        </div></div>
+        <p class="note" style="margin-top:8px">Words that match the search words are shown in bold, as Google often does. This is a preview, not a promise of how Google will show your page.</p>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Counts</h3>
+        <div id="mBars"></div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>What to fix</h3>
+        <ul class="checks" id="mChecks"></ul>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Where to paste it</h3>
+        <p class="sub" style="margin:0"><b>Shopify product or collection:</b> open it, scroll to "Search engine listing", click the pencil, fill in "Page title" and "Meta description", save.<br><b>Shopify home page:</b> Online Store, Preferences, "Title and meta description".<br><b>Etsy, eBay, Vinted, Depop:</b> there is no meta description box. Search engines use your title and the start of your description, so put the key facts in the first sentence.</p>
+        <p class="note">Shopify's own counter can show a different limit. Menu names can change, so check Shopify's help pages too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- TOOL 2 -->
 <section id="profit" hidden>
   <div class="grid">
@@ -528,6 +603,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
       if(b.dataset.tab==='titles') checkTitles();
       if(b.dataset.tab==='bulk') runBulk();
       if(b.dataset.tab==='tags') runTags();
+      if(b.dataset.tab==='meta') runMeta();
     });
   });
 
@@ -1228,6 +1304,140 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
     document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
   });
   runHandle(); runHandleList();
+
+  // ---------- meta description checker + Google preview ----------
+  const MT_CH=60, MT_PX=600, MD_CH=155, MD_PX=920;
+  const mCv=document.createElement('canvas').getContext('2d');
+  const mPx=(t,font)=>{ mCv.font=font; return Math.round(mCv.measureText(t).width); };
+  const MT_FONT='20px Arial', MD_FONT='14px Arial';
+  const MSALE=['best','cheapest','buy now','shop now','click here','limited time','hurry','sale','guaranteed','#1','number one'];
+  const MSTOP=new Set(['and','the','for','with','from','your','you','this','that','are','our','its','has','have','was','can','all','one','out','not','but','into','each','per']);
+  let mView='desk';
+  function mFit(t,font,max){
+    if(mPx(t,font)<=max) return {shown:t,cut:''};
+    const ch=Array.from(t); let lo=0, hi=ch.length;
+    while(lo<hi){ const mid=Math.ceil((lo+hi)/2); if(mPx(ch.slice(0,mid).join('')+' ...',font)<=max) lo=mid; else hi=mid-1; }
+    let keep=ch.slice(0,lo).join(''); const sp=keep.lastIndexOf(' ');
+    if(sp>keep.length*0.6) keep=keep.slice(0,sp);
+    keep=keep.replace(/[\s,;:|\-–—]+$/,'');
+    return {shown:keep+' ...', cut:ch.slice(Array.from(keep).length).join('').trim()};
+  }
+  function mKeyWords(){ return ($('mKey').value.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>w.length>1 && !MSTOP.has(w)); }
+  function mBold(text,keys){
+    if(!keys.length) return esc(text);
+    const re=new RegExp('^([^\\p{L}\\p{N}]*)('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?=[^\\p{L}\\p{N}]|$)','iu');
+    return text.split(/(\s+)/).map(part=>esc(part).replace(re,'$1<b>$2</b>')).join('');
+  }
+  function mUrlParts(){
+    let u=$('mUrl').value.trim().replace(/^https?:\/\//i,'').replace(/[?#].*$/,'').replace(/\/+$/,'');
+    const parts=u.split('/').filter(Boolean);
+    const host=(parts.shift()||'yourshop.com').replace(/^www\./i,'').toLowerCase();
+    let path=parts.map(p=>{ try{return decodeURIComponent(p);}catch(e){return p;} });
+    return {host, path};
+  }
+  function mBar(label,n,max,unit,note){
+    const over=n-max, cls=over>0?'over':(n>max*0.9?'near':'');
+    return `<div class="lim"><div class="top"><span>${label}</span><span class="${over>0?'neg':''}">${n} / ${max}${unit}</span></div><div class="bar ${cls}"><i style="width:${Math.min(100,max?n/max*100:0)}%"></i></div><div class="sub2">${note}</div></div>`;
+  }
+  function mScale(){
+    const w=$('mWrap').clientWidth, p=$('mPrev');
+    p.style.zoom=(mView==='desk' && w>0 && w<602)?(w/602).toFixed(3):'';
+  }
+  function runMeta(){
+    const title=$('mTitle').value.replace(/\s+/g,' ').trim(), desc=$('mDesc').value.replace(/\s+/g,' ').trim();
+    const rawT=$('mTitle').value, rawD=$('mDesc').value;
+    const keys=mKeyWords(), u=mUrlParts();
+    const site=$('mSite').value.trim()||u.host;
+    // preview
+    $('mFav').textContent=(site.match(/[\p{L}\p{N}]/u)||['Y'])[0].toUpperCase();
+    $('mSn').textContent=site;
+    $('mSu').textContent='https://'+u.host+(u.path.length?' › '+u.path.join(' › '):'');
+    const tFit=mFit(title,MT_FONT,MT_PX), dFit=mFit(desc,MD_FONT,MD_PX);
+    if(mView==='desk'){
+      $('mGt').textContent=title?tFit.shown:'Your SEO title shows here';
+      $('mGd').innerHTML=desc?mBold(dFit.shown,keys):'Your meta description shows here.';
+    } else {
+      $('mGt').textContent=title||'Your SEO title shows here';
+      $('mGd').innerHTML=desc?mBold(desc,keys):'Your meta description shows here.';
+    }
+    mScale();
+    // bars
+    const tc=Array.from(rawT).length, dc=Array.from(rawD).length, tp=mPx(title,MT_FONT), dp=mPx(desc,MD_FONT);
+    $('mBars').innerHTML=
+      mBar('SEO title: characters',tc,MT_CH,'',tc>MT_CH?`${tc-MT_CH} over. Google will likely cut the end.`:(tc?`${MT_CH-tc} left.`:'Empty.'))+
+      mBar('SEO title: width on screen',tp,MT_PX,' px',tp>MT_PX?'Too wide. The end is cut in the computer preview.':'Fits on one line on a computer.')+
+      mBar('Meta description: characters',dc,MD_CH,'',dc>MD_CH?`${dc-MD_CH} over. Google will likely cut the end.`:(dc?`${MD_CH-dc} left.`:'Empty.'))+
+      mBar('Meta description: width on screen',dp,MD_PX,' px',dp>MD_PX?'Too wide. The end is cut in the computer preview.':'Fits in about 2 lines on a computer.');
+    // checks
+    const out=[];
+    const item=(state,label,tip)=>out.push(`<li class="${state}"><span class="dot"></span><span><b>${esc(label)}</b><br><span class="sub">${esc(tip)}</span></span></li>`);
+    if(!title && !desc){ $('mChecks').innerHTML='<li class="mid"><span class="dot"></span><span><b>Waiting for a title and description</b><br><span class="sub">Type them or press "Example: needs work".</span></span></li>'; return; }
+    // title
+    if(!title) item('no','No SEO title','Google will make one from the product name or the page. Write your own, with the product type first.');
+    else if(tc>MT_CH) item('no','SEO title is too long',`Google may cut it after: "${tFit.shown.replace(/ \.\.\.$/,'')}". Put the product type and main search words first. Lost: "${tFit.cut}".`);
+    else if(tp>MT_PX) item('mid','SEO title may be cut',`Under ${MT_CH} characters, but wide letters make it about ${tp} px. Google may cut "${tFit.cut}". Use a shorter word or drop one detail.`);
+    else if(tc<30) item('mid','SEO title is short',`${tc} characters. Add one detail buyers search for, like colour, material or size.`);
+    else item('ok','SEO title fits',`${tc} characters, ${tp} px.`);
+    // description
+    if(!desc) item('no','No meta description','Google will take text from the page, often the first lines. Write 1 or 2 sentences: what it is, who it is for, and a real fact.');
+    else if(dc>MD_CH) item('no','Meta description is too long',`Google may cut it after: "${dFit.shown.replace(/ \.\.\.$/,'')}". Lost: "${dFit.cut}". Put the key facts first.`);
+    else if(dp>MD_PX) item('mid','Meta description may be cut',`Under ${MD_CH} characters, but about ${dp} px wide. On a computer Google may cut "${dFit.cut}". Shorten one sentence, or make sure the end is not a key fact.`);
+    else if(dc<70) item('mid','Meta description is short',`${dc} characters. You have room for one more real fact, like size, material, care or delivery time.`);
+    else item('ok','Meta description fits',`${dc} characters, ${dp} px.`);
+    // same text
+    if(title && desc && (desc.toLowerCase()===title.toLowerCase() || desc.toLowerCase().startsWith(title.toLowerCase()))) item('mid','Description repeats the title','Use the description to add new facts, not to say the title again.');
+    // search words
+    if(keys.length){
+      const lt=title.toLowerCase(), ld=desc.toLowerCase();
+      const inT=keys.filter(k=>lt.includes(k)), inD=keys.filter(k=>ld.includes(k));
+      if(inT.length===keys.length) item('ok','Search words are in the title',`${keys.join(', ')}.`);
+      else item('mid','Some search words are not in the title',`Missing: ${keys.filter(k=>!inT.includes(k)).join(', ')}. Use the words a buyer types, if they are true for the product.`);
+      if(desc){
+        if(inD.length) item('ok','Search words in the description',`${inD.join(', ')}. Google often shows these in bold.`);
+        else item('mid','No search words in the description','Use them once, in a natural sentence. Google often shows matching words in bold.');
+      }
+      const tFirst=Array.from(title.toLowerCase()).slice(0,35).join('');
+      if(title && inT.length && !keys.some(k=>tFirst.includes(k))) item('mid','Search words are late in the title','Move them nearer the start. On phones and in AI answers the start is what people read first.');
+    }
+    // stuffing
+    const both=(title+' '+desc).toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+    const cnt={}; both.forEach(w=>{ if(w.length>2 && !MSTOP.has(w) && !/^\d+$/.test(w)) cnt[w]=(cnt[w]||0)+1; });
+    const stuffed=Object.entries(cnt).filter(([,c])=>c>=3).map(([w,c])=>`${w} (${c}x)`);
+    if(stuffed.length) item('no','Same word used 3 times or more',`${stuffed.join(', ')}. This reads like keyword stuffing. Use the word once or twice and add new details.`);
+    // capitals
+    const caps=(title+' '+desc).match(/\b[\p{Lu}]{3,}\b/gu)||[];
+    if(caps.length) item('mid','Words in CAPITALS',`${[...new Set(caps)].join(', ')}. Normal case is easier to read and looks less like an ad.`);
+    // sales words + !!!
+    const ltd=(title+' '+desc).toLowerCase();
+    const sales=MSALE.filter(w=>new RegExp('(^|[^\\p{L}])'+w+'([^\\p{L}\\p{N}]|$)','u').test(ltd));
+    if(sales.length) item('mid','Sales words',`${sales.join(', ')}. Facts help buyers choose. Words like these do not say what the product is.`);
+    if(/!{2,}|\?{2,}/.test(title+desc) || (title+desc).split('!').length>2) item('mid','Many exclamation marks','Use none or one. Calm text looks more trustworthy in search results.');
+    // fact
+    if(desc){
+      if(/\d/.test(desc)) item('ok','Has a real number','Size, amount or time help buyers and AI tools answer "will this work for me?"');
+      else item('mid','No number or hard fact','Add one real fact, like 350 ml, 100% linen or ships in 2 days. AI tools and buyers look for clear facts.');
+    }
+    // shop name
+    if($('mSite').value.trim() && title && tc<=MT_CH && !title.toLowerCase().includes($('mSite').value.trim().toLowerCase())) item('mid','Shop name not in the title','Optional. If there is room, add it at the end, like "| Fernmoor". Some themes add it for you, so check the live page first.');
+    $('mChecks').innerHTML=out.join('');
+  }
+  ['mTitle','mDesc','mUrl','mSite','mKey'].forEach(id=>$(id).addEventListener('input',runMeta));
+  const mSetView=v=>{ mView=v; $('mPrev').className='gp '+(v==='desk'?'desk':'mob'); $('mDeskBtn').setAttribute('aria-pressed',v==='desk'); $('mMobBtn').setAttribute('aria-pressed',v==='mob'); runMeta(); };
+  $('mDeskBtn').addEventListener('click',()=>mSetView('desk'));
+  $('mMobBtn').addEventListener('click',()=>mSetView('mob'));
+  const mFill=(t,d)=>{ $('mTitle').value=t; $('mDesc').value=d; $('mUrl').value='fernmoor.com/products/sage-green-coffee-mug'; $('mSite').value='Fernmoor'; $('mKey').value='sage green coffee mug'; runMeta(); };
+  $('mExBad').addEventListener('click',()=>mFill(
+    'BEST Coffee Mug | Coffee Mug Gift | Handmade Ceramic Coffee Mug in Sage Green | Fernmoor',
+    'Buy now!!! The best coffee mug for coffee lovers. Our handmade coffee mug is the perfect gift. Shop our coffee mug collection today and get your new favourite mug with free shipping on all orders!!!'));
+  $('mExGood').addEventListener('click',()=>mFill(
+    'Sage Green Coffee Mug, Stoneware, 350 ml | Fernmoor',
+    'Handmade stoneware coffee mug in a speckled sage green glaze. Holds 350 ml. Dishwasher and microwave safe. Made to order in 5 to 7 days.'));
+  window.addEventListener('resize',mScale);
+  $('mClear').addEventListener('click',()=>{ ['mTitle','mDesc','mUrl','mSite','mKey'].forEach(id=>$(id).value=''); runMeta(); });
+  const mCopy=(btn,txt,label)=>{ if(!txt) return; (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{btn.textContent='Copied';setTimeout(()=>{btn.textContent=label;},1500);}).catch(()=>{}); };
+  $('mCopyT').addEventListener('click',()=>mCopy($('mCopyT'),$('mTitle').value.trim(),'Copy title'));
+  $('mCopyD').addEventListener('click',()=>mCopy($('mCopyD'),$('mDesc').value.trim(),'Copy description'));
+  if(window.innerWidth<640) mSetView('mob'); else runMeta();
 
 })();
 </script>
