@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop Tools | Product Page Checker, Title and Tag Checkers, Alt Text Helper, URL Handle Maker, Google Preview, Profit Calculator</title>
-<meta name="description" content="Free tools for online shop owners: check a product page for SEO and AEO, check if titles fit Etsy, eBay and Google (one or many at once), check your 13 Etsy tags, write alt text for product photos, make clean URL handles, preview your page in Google, and work out your real profit per sale.">
+<title>Shop Tools | Product Page Checker, Title and Tag Checkers, Etsy Title Builder, Alt Text Helper, URL Handle Maker, Google Preview, Profit Calculator</title>
+<meta name="description" content="Free tools for online shop owners: check a product page for SEO and AEO, check if titles fit Etsy, eBay and Google (one or many at once), build and check Etsy titles and your 13 Etsy tags, write alt text for product photos, make clean URL handles, preview your page in Google, and work out your real profit per sale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -154,7 +154,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
   <div class="wrap">
     <div class="eyebrow">Shop Tools &middot; by Tuli, Satin &amp; Scale</div>
     <h1>Make every product page<br>easy to find and worth selling.</h1>
-    <p class="lead">Eight free tools for online shop owners. Check a product page for SEO and AEO, then copy ready-made schema code. See if your titles fit Etsy, eBay and Google, one at a time or a whole list at once. Check your 13 Etsy tags. Write alt text for your product photos. Make clean URL handles for products and collections. See how your page may look in Google, with title and meta description checks. Or work out your real profit before you set a price. Everything runs in your browser. Nothing is sent anywhere.</p>
+    <p class="lead">Nine free tools for online shop owners. Check a product page for SEO and AEO, then copy ready-made schema code. See if your titles fit Etsy, eBay and Google, one at a time or a whole list at once. Build a clear Etsy title from the facts about your item, and check your 13 Etsy tags. Write alt text for your product photos. Make clean URL handles for products and collections. See how your page may look in Google, with title and meta description checks. Or work out your real profit before you set a price. Everything runs in your browser. Nothing is sent anywhere.</p>
     <nav class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="checker">Product page checker</button>
       <button role="tab" aria-selected="false" data-tab="titles">Title checker</button>
@@ -163,6 +163,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
       <button role="tab" aria-selected="false" data-tab="alt">Alt text helper</button>
       <button role="tab" aria-selected="false" data-tab="handle">URL handle maker</button>
       <button role="tab" aria-selected="false" data-tab="meta">Meta description checker</button>
+      <button role="tab" aria-selected="false" data-tab="etitle">Etsy title builder</button>
       <button role="tab" aria-selected="false" data-tab="profit">Profit calculator</button>
     </nav>
   </div>
@@ -542,6 +543,76 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
   </div>
 </section>
 
+<!-- TOOL 9: Etsy title builder -->
+<section id="etitle" hidden>
+  <div class="grid">
+    <div class="card">
+      <h2>Build your Etsy title</h2>
+      <p class="sub">Fill in the facts about your item. The tool puts them in a clear order, with what the item is near the start. Leave a box empty to skip it. The title updates as you type.</p>
+      <label for="eProduct">What it is <small>(the words a buyer types, like coffee mug or linen shirt)</small></label>
+      <input id="eProduct" placeholder="coffee mug">
+      <div class="row">
+        <div><label for="eFeature">Key feature <small>(goes before)</small></label><input id="eFeature" placeholder="handmade"></div>
+        <div><label for="eColour">Colour</label><input id="eColour" placeholder="sage green"></div>
+      </div>
+      <div class="row">
+        <div><label for="eMaterial">Material</label><input id="eMaterial" placeholder="stoneware"></div>
+        <div><label for="eSize">Size</label><input id="eSize" placeholder="350 ml"></div>
+      </div>
+      <label for="eDetail">Extra detail <small>(optional, goes after, like speckled glaze, with lid, set of 2)</small></label>
+      <input id="eDetail" placeholder="speckled glaze">
+      <label for="eFor">Who it is for or the occasion <small>(optional)</small></label>
+      <input id="eFor" placeholder="gift for tea lovers">
+      <div class="row">
+        <div><label for="eOrder">Order <small>(try both)</small></label>
+          <select id="eOrder">
+            <option value="std">Details, then the item</option>
+            <option value="item">The item first</option>
+          </select></div>
+        <div><label for="eCase">Capital letters</label>
+          <select id="eCase">
+            <option value="title">Each Main Word</option>
+            <option value="keep">As I typed it</option>
+          </select></div>
+      </div>
+      <div class="btns">
+        <button class="btn" id="eExample">Load example</button>
+        <button class="btn ghost" id="eClear">Clear</button>
+      </div>
+      <p class="note">Rules used, from Etsy's help pages: up to 140 characters, up to 3 words in capital letters, and the symbols % : &amp; + once each. Etsy also asks for short, clear titles that say what the item is, and suggests using your 13 tags for other search phrases. Platforms change their rules, so check Etsy's help pages too.</p>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Your title</h3>
+        <textarea id="eOut" style="min-height:90px" aria-label="Your Etsy title" placeholder="Fill in &quot;What it is&quot; or press &quot;Load example&quot;."></textarea>
+        <div class="lim" style="border-top:0;padding-top:8px">
+          <div class="top"><span>Etsy title</span><span id="eCount">0 / 140</span></div>
+          <div class="bar" id="eBar"><i style="width:0"></i></div>
+          <div class="sub" id="eMsg">Empty.</div>
+          <div id="eCut"></div>
+        </div>
+        <p class="note" id="eEdited" hidden style="margin-top:4px">You edited the title, so the boxes on the left no longer change it. <button class="btn ghost sm" id="eReset" type="button">Use built title</button></p>
+        <div class="btns" style="margin-top:12px">
+          <button class="btn" id="eCopy">Copy title</button>
+        </div>
+        <h3 style="margin-top:20px">First 40 characters</h3>
+        <div class="cut" id="eFirst" style="margin-top:0;font-size:14px;color:var(--char)">&nbsp;</div>
+        <p class="note" style="margin-top:6px">Phones and search results often show only the start of a title. Make sure what the item is shows here.</p>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>What to fix</h3>
+        <ul class="checks" id="eChecks"></ul>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Tag ideas from your boxes</h3>
+        <p class="sub" style="margin:0">Short phrases built from what you typed, 20 characters or less. Keep the ones that fit your item, then add phrases of your own, like a style or an occasion.</p>
+        <ul class="checks" id="eTags"></ul>
+        <div class="btns"><button class="btn ghost" id="eToTags">Check these in the Etsy tag checker</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- TOOL 2 -->
 <section id="profit" hidden>
   <div class="grid">
@@ -604,6 +675,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
       if(b.dataset.tab==='bulk') runBulk();
       if(b.dataset.tab==='tags') runTags();
       if(b.dataset.tab==='meta') runMeta();
+      if(b.dataset.tab==='etitle') runEtsyTitle();
     });
   });
 
@@ -1438,6 +1510,135 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
   $('mCopyT').addEventListener('click',()=>mCopy($('mCopyT'),$('mTitle').value.trim(),'Copy title'));
   $('mCopyD').addEventListener('click',()=>mCopy($('mCopyD'),$('mDesc').value.trim(),'Copy description'));
   if(window.innerWidth<640) mSetView('mob'); else runMeta();
+
+  // ---------- Etsy title builder ----------
+  const ET_MAX=140, ET_LONG=90, ET_FIRST=40;
+  const ET_SMALL=new Set(['a','an','the','and','or','for','with','of','in','on','at','to','by','from','as','per','x']);
+  const ET_UNITS=new Set(['ml','l','cl','oz','fl','g','kg','lb','lbs','mm','cm','m','in','inch','inches','ft','xs','s','xl','xxl']);
+  const ET_SALE=/\b(best|cheap|cheapest|sale|discount|deal|offer|bestseller|free shipping|free delivery|\d+\s*% off)\b/i;
+  const ET_IDS=['eProduct','eFeature','eColour','eMaterial','eSize','eDetail','eFor'];
+  let etEdited=false, etBuilt='';
+  const etClean=s=>s.replace(/\s+/g,' ').replace(/^[\s,;|\-]+|[\s,;|\-]+$/g,'');
+  function etCaseWord(w,first){
+    if(!w) return w;
+    if(/\p{Lu}/u.test(w) || /^\d/.test(w)) return w;
+    const low=w.toLowerCase();
+    if(ET_UNITS.has(low) && !first) return low;
+    if(ET_SMALL.has(low) && !first) return low;
+    return w.split('-').map(p=>p?p.charAt(0).toUpperCase()+p.slice(1):p).join('-');
+  }
+  function etCase(t){
+    if($('eCase').value!=='title') return t;
+    let first=true;
+    return t.split(/(\s+|,\s*)/).map(part=>{
+      if(!part || /^\s+$|^,\s*$/.test(part)) return part;
+      const out=etCaseWord(part,first); first=false; return out;
+    }).join('');
+  }
+  function etVals(){ const v={}; ET_IDS.forEach(id=>v[id]=etClean($(id).value)); return v; }
+  function etBuild(v){
+    if(!v.eProduct) return '';
+    let parts;
+    if($('eOrder').value==='item'){
+      parts=[v.eProduct, v.eFeature, v.eColour, v.eMaterial, v.eDetail, v.eSize, v.eFor];
+    } else {
+      const head=[v.eFeature, v.eColour, v.eMaterial, v.eProduct].filter(Boolean).join(' ');
+      parts=[head, v.eDetail, v.eSize, v.eFor];
+    }
+    return etCase(parts.filter(Boolean).join(', '));
+  }
+  function etTagIdeas(v){
+    const p=v.eProduct.toLowerCase(), pws=(p.match(/[\p{L}\p{N}]+/gu)||[]), last=pws[pws.length-1]||'';
+    const c=[];
+    if(p){
+      c.push(p);
+      if(v.eColour) c.push(`${v.eColour} ${p}`, `${v.eColour} ${last}`);
+      if(v.eMaterial) c.push(`${v.eMaterial} ${p}`, `${v.eMaterial} ${last}`);
+      if(v.eFeature) c.push(`${v.eFeature} ${p}`, `${v.eFeature} ${last}`);
+      if(v.eSize) c.push(`${v.eSize} ${last}`);
+    }
+    if(v.eDetail) c.push(v.eDetail);
+    if(v.eFor) c.push(v.eFor);
+    const seen=new Set(), out=[];
+    c.forEach(t=>{
+      t=t.toLowerCase().replace(/[^\p{L}\p{N} '’-]/gu,' ').replace(/\s+/g,' ').trim().replace(/^['’-]+/,'');
+      if(!t || Array.from(t).length>TAGMAX || seen.has(t)) return;
+      if(t.split(' ').length<2 && t!==p) return;
+      seen.add(t); out.push(t);
+    });
+    return out.slice(0,TAGCOUNT);
+  }
+  function runEtsyTitle(){
+    const v=etVals();
+    etBuilt=etBuild(v);
+    if(!etEdited) $('eOut').value=etBuilt;
+    const t=$('eOut').value, c=Array.from(t), n=c.length, over=n-ET_MAX;
+    $('eEdited').hidden=!etEdited;
+    $('eCount').textContent=`${n} / ${ET_MAX}`; $('eCount').className=over>0?'neg':'';
+    $('eBar').className='bar '+(over>0?'over':(n>ET_LONG?'near':''));
+    $('eBar').firstElementChild.style.width=Math.min(100,n/ET_MAX*100)+'%';
+    $('eMsg').textContent = n===0 ? 'Empty.' : over>0 ? `${over} character${over>1?'s':''} over. Etsy will not accept a title this long.` : `Fits. ${ET_MAX-n} character${ET_MAX-n===1?'':'s'} left.`;
+    $('eCut').innerHTML = over>0 ? `<div class="cut">${esc(c.slice(0,ET_MAX).join(''))}<mark>${esc(c.slice(ET_MAX).join(''))}</mark></div>` : '';
+    const firstTxt=c.slice(0,ET_FIRST).join(''), rest=c.slice(ET_FIRST).join('');
+    $('eFirst').innerHTML = t.trim() ? `<b>${esc(firstTxt)}</b>${rest?`<span style="color:var(--taupe)">${esc(rest)}</span>`:''}` : '&nbsp;';
+
+    const out=[];
+    const item=(state,label,tip)=>out.push(`<li class="${state}"><span class="dot"></span><span><b>${esc(label)}</b><br><span class="sub">${esc(tip)}</span></span></li>`);
+    if(!t.trim()){
+      item(v.eProduct?'mid':'no','"What it is" is empty','Fill in "What it is" first, like "coffee mug" or "linen shirt". It is the most important part of the title.');
+      $('eChecks').innerHTML=out.join('');
+    } else {
+      if(over>0) item('no','Too long',`${n} characters. Etsy takes up to ${ET_MAX}. Cut the extra detail or move it to your tags and description.`);
+      else if(n>ET_LONG) item('mid','Long title',`${n} characters. It fits, but Etsy asks for short, clear titles. This tool shows this tip over ${ET_LONG} characters as a guide. Move extra phrases to your tags.`);
+      else item('ok','Length is fine',`${n} characters. Short and clear.`);
+      const pw=(v.eProduct.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);
+      const firstLow=firstTxt.toLowerCase();
+      if(!v.eProduct) item('mid','"What it is" box is empty','Add what the item is, so the tool can check it is near the start.');
+      else if(pw.length && pw.every(w=>firstLow.includes(w))) item('ok','"What it is" is near the start',`"${v.eProduct}" is in the first ${ET_FIRST} characters.`);
+      else if(pw.length && firstLow.includes(pw[0])) item('mid','"What it is" is only partly at the start',`Only part of "${v.eProduct}" is in the first ${ET_FIRST} characters. Shorten the words before it, or pick "Item first".`);
+      else item('no','"What it is" is too far back',`"${v.eProduct}" is not in the first ${ET_FIRST} characters. Shorten the words before it, or pick "Item first".`);
+      if(/^\s|\s$|\s{2,}/.test(t)) item('no','Extra spaces','Spaces count as characters. Remove spaces at the start, at the end and double spaces.');
+      const ws=t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[];
+      const caps=ws.filter(w=>/\p{Lu}/u.test(w) && w.replace(/[^\p{L}]/gu,'').length>=2 && w===w.toUpperCase());
+      if(caps.length>3) item('no',`${caps.length} words in capital letters`,`${caps.join(', ')}. Etsy allows up to 3. Write them in normal case.`);
+      const twice=['%',':','&','+'].filter(ch=>t.split(ch).length>2);
+      if(twice.length) item('no','Symbol used more than once',`${twice.join(' ')} used twice or more. Etsy allows % : & + only once each.`);
+      const cnt={}; ws.forEach(w=>{const k=stem(w.toLowerCase()); if(k.length>=3 && !STOP.has(k) && !/^\d/.test(k)) cnt[k]=(cnt[k]||0)+1;});
+      const rep=Object.keys(cnt).filter(k=>cnt[k]>1);
+      if(rep.length) item('mid','Repeated words',`${rep.map(k=>`${k} (${cnt[k]}x)`).join(', ')}. Saying a word twice does not help. Swap one for a new fact, or put that phrase in your tags.`);
+      else item('ok','No repeated words','Each word adds something new.');
+      const sale=t.match(ET_SALE);
+      if(sale) item('mid','Sales words',`"${sale[0]}". Titles should say what the item is. Put offers in your shop announcement or a sale, not in the title.`);
+      if(!v.eColour && !v.eMaterial && !v.eSize) item('mid','No colour, material or size','Buyers often search with these. Add at least one if your item has it.');
+      if(/[!?]/.test(t)) item('mid','! or ?','These say nothing about the item. Leave them out.');
+      const odd=[...new Set(Array.from(t).filter(ch=>/\p{Extended_Pictographic}/u.test(ch) || /[#*@~^<>{}\[\]|\\=_$€£]/.test(ch)))];
+      if(odd.length) item('mid','Emoji or symbols',`${odd.join(' ')}. Etsy may not accept some symbols in a title, and they say nothing to search. Use words instead.`);
+      $('eChecks').innerHTML=out.join('');
+    }
+    const ideas=etTagIdeas(v);
+    $('eTags').innerHTML = ideas.length ? ideas.map(x=>`<li class="ok"><span class="dot"></span><span><b>${esc(x)}</b> <span class="sub">${Array.from(x).length} / ${TAGMAX}</span></span></li>`).join('') : '<li class="mid"><span class="dot"></span><span><b>No ideas yet</b><br><span class="sub">Fill in "What it is" and one more box.</span></span></li>';
+    $('eToTags').disabled=!ideas.length;
+  }
+  ET_IDS.forEach(id=>$(id).addEventListener('input',runEtsyTitle));
+  ['eOrder','eCase'].forEach(id=>$(id).addEventListener('change',runEtsyTitle));
+  $('eOut').addEventListener('input',()=>{ etEdited = $('eOut').value!==etBuilt; runEtsyTitle(); });
+  $('eReset').addEventListener('click',()=>{ etEdited=false; runEtsyTitle(); });
+  $('eExample').addEventListener('click',()=>{
+    const ex={eProduct:'coffee mug',eFeature:'handmade',eColour:'sage green',eMaterial:'stoneware',eSize:'350 ml',eDetail:'speckled glaze',eFor:'gift for tea lovers'};
+    ET_IDS.forEach(id=>$(id).value=ex[id]); $('eOrder').value='std'; $('eCase').value='title'; etEdited=false; runEtsyTitle();
+  });
+  $('eClear').addEventListener('click',()=>{ ET_IDS.forEach(id=>$(id).value=''); etEdited=false; runEtsyTitle(); });
+  $('eCopy').addEventListener('click',()=>{
+    const t=$('eOut').value.trim(); if(!t) return;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('eCopy').textContent='Copied';setTimeout(()=>$('eCopy').textContent='Copy title',1500);}).catch(()=>{});
+  });
+  $('eToTags').addEventListener('click',()=>{
+    const ideas=etTagIdeas(etVals()); if(!ideas.length) return;
+    $('gTitle').value=$('eOut').value.trim(); $('gList').value=ideas.join('\n');
+    document.querySelector('nav.tabs button[data-tab="tags"]').click();
+    window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'});
+  });
+  runEtsyTitle();
 
 })();
 </script>

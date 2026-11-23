@@ -1,6 +1,6 @@
 # Shop Tools
 
-**Free tools for online shop owners. Check a product page for SEO and AEO, check if your titles fit Etsy, eBay and Google (one title or a whole list), check your 13 Etsy tags, write alt text for your product photos, make clean URL handles, preview your page in Google with a meta description checker, and see your real profit per sale.**
+**Free tools for online shop owners. Check a product page for SEO and AEO, check if your titles fit Etsy, eBay and Google (one title or a whole list), build a clear Etsy title and check your 13 Etsy tags, write alt text for your product photos, make clean URL handles, preview your page in Google with a meta description checker, and see your real profit per sale.**
 
 **Live demo:** https://legacyroar7-maker.github.io/shop-tools/
 
@@ -175,7 +175,7 @@ Writing a collection page too? Use the free **[Collection pages prompts](https:/
 
 A clean handle makes a link easier to read, share and trust, and gives search engines and AI tools clear words about the page. It does not promise a higher ranking. Shopify's menu names and rules can change, so check its help pages too.
 
-### 7. Meta description checker with Google preview (new)
+### 7. Meta description checker with Google preview
 The SEO title and meta description are the two lines people see about your page in Google. Shopify fills them from the product name and the first lines of the description, so they are often too long, cut off in the middle, or full of the same word.
 
 Type your SEO title and meta description. You see how the result may look **on a computer and on a phone**, as you type:
@@ -226,7 +226,56 @@ Need ideas for what to write? The free **[Product page checker](#1-product-page-
 
 Google may show a different title or description than the one you wrote, often text from the page that matches the search. This tool shows how your own text may look. It does not promise a higher ranking or more clicks. Limits are guides from how Google shows results today, and they can change.
 
-### 8. Profit calculator
+### 8. Etsy title builder (new)
+Many Etsy titles are a long list of every search word the seller could think of. Etsy asks for short, clear titles that say what the item is, and suggests using your 13 tags for the other search phrases.
+
+Fill in the facts about your item. The tool puts them in a clear order as you type:
+
+| Box | Demo (made-up brand Fernmoor) | Where it goes |
+|---|---|---|
+| What it is | coffee mug | The core of the title, near the start |
+| Key feature | handmade | Before the item |
+| Colour | sage green | Before the item |
+| Material | stoneware | Before the item |
+| Extra detail | speckled glaze | After the item |
+| Size | 350 ml | After the item |
+| Who it is for or the occasion | gift for tea lovers | At the end |
+
+Result: **Handmade Sage Green Stoneware Coffee Mug, Speckled Glaze, 350 ml, Gift for Tea Lovers** (85 / 140 characters).
+
+Pick **Details, then the item** or **The item first** (Coffee Mug, Handmade, Sage Green, ...), and **Each Main Word** in capitals or **As I typed it**. Empty boxes are skipped. You can edit the title by hand. **Use built title** brings back the built version.
+
+Each title is checked as you type:
+
+| Check | What it flags | Colour |
+|---|---|---|
+| Too long | Over 140 characters. The extra part is crossed out. Etsy will not accept it. | Red |
+| Item too far back | What the item is is not in the first 40 characters, the part phones and search results often show. | Red (gold if only part of it) |
+| CAPITALS | More than 3 words in capital letters. Etsy allows 3. | Red |
+| Symbols | % : & + used more than once. Etsy allows each once. | Red |
+| Extra spaces | Spaces at the start, at the end or double spaces. | Red |
+| Long title | Over 90 characters. It fits, but short and clear is easier to read. A guide, not an Etsy rule. | Gold: a tip |
+| Repeated words | Like "mug (3x)". Saying a word twice does not help. | Gold: a tip |
+| Sales words, ! or ?, emoji | "Best", "sale", "20% off", "!!!". They say nothing about the item. | Gold: a tip |
+| No colour, material or size | Buyers often search with these. | Gold: a tip |
+
+**Tag ideas:** you also get up to 13 short phrases built from your boxes, 20 characters or less, like "sage green mug" and "stoneware coffee mug". **Check these in the Etsy tag checker** sends them and your title to the [Etsy tag checker](#4-etsy-tag-checker) in one click. Keep the ones that fit your item and add your own.
+
+How to use it with your shop:
+
+1. Open the live page and pick the **Etsy title builder** tab.
+2. Fill in what the item is, then the boxes that are true for your item. Leave the rest empty.
+3. Try both orders. Fix the red checks first.
+4. Press **Copy title**. In Etsy, open Shop Manager, Listings, open the listing and paste it into "Title".
+5. Press **Check these in the Etsy tag checker**, fix your tags, then copy them into "Tags".
+
+Want the full listing planned? Use the free **[Etsy listing planner](https://github.com/legacyroar7-maker/seller-templates#2-etsy-listing-planner)** for title, tags and attributes in one sheet.
+
+![Etsy title builder](preview-etsytitle.png)
+
+A clear title helps buyers and search see what you sell at a glance. It does not promise a higher ranking or more sales. Rules come from Etsy's help pages, and platforms change their rules, so check them too.
+
+### 9. Profit calculator
 Type your product cost, shipping, packaging, ads and fees. You get:
 
 - Profit per sale and margin
