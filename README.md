@@ -1,6 +1,6 @@
 # Shop Tools
 
-**Free tools for online shop owners. Check a product page for SEO and AEO, check if your titles fit Etsy, eBay and Google (one title or a whole list), build a clear Etsy title and check your 13 Etsy tags, write alt text for your product photos, make clean URL handles, preview your page in Google with a meta description checker, and see your real profit per sale.**
+**Free tools for online shop owners. Check a product page for SEO and AEO, check if your titles fit Etsy, eBay and Google (one title or a whole list), build a clear Etsy title and check your 13 Etsy tags, write alt text for your product photos, make clean URL handles, preview your page in Google with a meta description checker, check a product description is easy to read and has the size, material and care facts, and see your real profit per sale.**
 
 **Live demo:** https://legacyroar7-maker.github.io/shop-tools/
 
@@ -226,7 +226,7 @@ Need ideas for what to write? The free **[Product page checker](#1-product-page-
 
 Google may show a different title or description than the one you wrote, often text from the page that matches the search. This tool shows how your own text may look. It does not promise a higher ranking or more clicks. Limits are guides from how Google shows results today, and they can change.
 
-### 8. Etsy title builder (new)
+### 8. Etsy title builder
 Many Etsy titles are a long list of every search word the seller could think of. Etsy asks for short, clear titles that say what the item is, and suggests using your 13 tags for the other search phrases.
 
 Fill in the facts about your item. The tool puts them in a clear order as you type:
@@ -275,7 +275,56 @@ Want the full listing planned? Use the free **[Etsy listing planner](https://git
 
 A clear title helps buyers and search see what you sell at a glance. It does not promise a higher ranking or more sales. Rules come from Etsy's help pages, and platforms change their rules, so check them too.
 
-### 9. Profit calculator
+### 9. Description length checker (new)
+Many product descriptions are one long block of text. Buyers on a phone scroll past it and still ask "what size is it?" or "can I wash it?". This tool shows how easy your text is to read, and whether the facts buyers look for are there.
+
+Paste a product description. As you type, you get:
+
+- **Words, sentences and reading time** (counted at 200 words a minute)
+- **Longest sentence and average sentence**, in words, with a green, gold or red bar
+- **Characters**, for marketplaces that limit description length
+- **Your text, marked:** long sentences in gold, very long sentences in red with their word count, and size, material and care words underlined in green
+
+Each description is checked:
+
+| Check | What it flags | Colour |
+|---|---|---|
+| Very long sentences | Over 25 words. The tool shows the start of each one so you can find it. | Red |
+| No size or measurements | No numbers with units (cm, in, ml, kg, ...) and no size words (sizes, XS to XL, pit to pit, waist, inseam, dimensions). | Red |
+| No material | No material words, like linen, cotton, wool, stoneware, oak, glass, "made from". | Red |
+| No care | No care words, like machine wash, hand wash, 30°C, dishwasher, wipe clean. | Red |
+| First sentence does not say what it is | Type "What it is" (like linen shirt) and the tool checks your first sentence says it. | Red (gold if only part of it) |
+| Long sentences | 21 to 25 words. Try to split them. | Gold: a tip |
+| Wall of text | A paragraph over 60 words with no line breaks. | Gold: a tip |
+| Short or long description | Under 50 words, or over 300 words. A guide, not a platform rule. | Gold: a tip |
+| Sales words, capitals, !!! | "Amazing", "perfect", "BEST QUALITY", "order yours today", more than one "!". They say nothing a buyer can check. | Gold: a tip |
+
+Selling something with no size, material or care, like a digital file? Untick that box.
+
+Two demo examples with the made-up brand Fernmoor show the difference:
+
+| | Example: needs work | Example: fixed |
+|---|---|---|
+| Text | One block of 76 words, 2 sentences | Short intro, then "Fit and size", "Details" and "Care" with bullet points |
+| Longest sentence | 47 words (red) | 14 words (green) |
+| Size, material, care | None found | All three found: 56 cm pit to pit, linen, machine wash at 30°C |
+| First sentence | "This is the most amazing shirt ..." | "A relaxed linen shirt in sage green, made from 100% washed linen." |
+
+How to use it with your shop:
+
+1. Open the live page and pick the **Description checker** tab.
+2. Type what the item is, then paste your description.
+3. Fix the red checks first: split very long sentences and add the size, material and care facts.
+4. Look at the gold tips. Swap sales words for facts. Break long blocks into short parts.
+5. Copy your new text back into your listing (Shopify: Products, open the product, "Description". Etsy: Shop Manager, Listings, "Description").
+
+Want a simple layout for the text? Use the free **[Product description structure](https://github.com/legacyroar7-maker/seller-templates#7-product-description-structure)**. Selling clothing? The **[Shopify size chart template](https://github.com/legacyroar7-maker/seller-templates#15-shopify-size-chart-template-for-clothing)** shows how to measure. To rewrite a weak listing with AI, try the **[Fix my listing](https://github.com/legacyroar7-maker/ai-prompts#12-fix-my-listing)** prompts.
+
+![Description length checker](preview-description.png)
+
+Clear, easy-to-read text with real facts helps buyers, search and AI answers understand what you sell. It does not promise a higher ranking or more sales. The word limits here are guides, not platform rules.
+
+### 10. Profit calculator
 Type your product cost, shipping, packaging, ads and fees. You get:
 
 - Profit per sale and margin

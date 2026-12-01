@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop Tools | Product Page Checker, Title and Tag Checkers, Etsy Title Builder, Alt Text Helper, URL Handle Maker, Google Preview, Profit Calculator</title>
-<meta name="description" content="Free tools for online shop owners: check a product page for SEO and AEO, check if titles fit Etsy, eBay and Google (one or many at once), build and check Etsy titles and your 13 Etsy tags, write alt text for product photos, make clean URL handles, preview your page in Google, and work out your real profit per sale.">
+<title>Shop Tools | Product Page Checker, Title and Tag Checkers, Etsy Title Builder, Alt Text Helper, URL Handle Maker, Google Preview, Description Checker, Profit Calculator</title>
+<meta name="description" content="Free tools for online shop owners: check a product page for SEO and AEO, check if titles fit Etsy, eBay and Google (one or many at once), build and check Etsy titles and your 13 Etsy tags, write alt text for product photos, make clean URL handles, preview your page in Google, check a product description is easy to read, and work out your real profit per sale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -133,6 +133,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
 .seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--char);padding:6px 14px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--char);color:var(--cream)}
 .lim .sub2{font-size:12px;color:var(--taupe);margin-top:-2px}
+.dview{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+.dview .dlong,.dkey.dlong{background:#F4EBCF;border-radius:4px}
+.dview .dvlong,.dkey.dvlong{background:#F3D9D9;border-radius:4px}
+.dview .dn{font-size:11px;font-weight:600;color:var(--taupe);margin-left:4px;font-variant-numeric:tabular-nums}
+u.dfact{text-decoration:underline;text-decoration-color:var(--good);text-decoration-thickness:2px;text-underline-offset:3px}
+.dkey{display:inline-block;font-size:12px;padding:1px 7px;margin:2px 6px 2px 0}
 @media (max-width:640px){.shots{grid-template-columns:1fr}}
 @media (max-width:640px){
   .btable{min-width:0}
@@ -154,7 +160,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
   <div class="wrap">
     <div class="eyebrow">Shop Tools &middot; by Tuli, Satin &amp; Scale</div>
     <h1>Make every product page<br>easy to find and worth selling.</h1>
-    <p class="lead">Nine free tools for online shop owners. Check a product page for SEO and AEO, then copy ready-made schema code. See if your titles fit Etsy, eBay and Google, one at a time or a whole list at once. Build a clear Etsy title from the facts about your item, and check your 13 Etsy tags. Write alt text for your product photos. Make clean URL handles for products and collections. See how your page may look in Google, with title and meta description checks. Or work out your real profit before you set a price. Everything runs in your browser. Nothing is sent anywhere.</p>
+    <p class="lead">Ten free tools for online shop owners. Check a product page for SEO and AEO, then copy ready-made schema code. See if your titles fit Etsy, eBay and Google, one at a time or a whole list at once. Build a clear Etsy title from the facts about your item, and check your 13 Etsy tags. Write alt text for your product photos. Make clean URL handles for products and collections. See how your page may look in Google, with title and meta description checks. Check that a product description is easy to read and has the size, material and care facts buyers look for. Or work out your real profit before you set a price. Everything runs in your browser. Nothing is sent anywhere.</p>
     <nav class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="checker">Product page checker</button>
       <button role="tab" aria-selected="false" data-tab="titles">Title checker</button>
@@ -164,6 +170,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
       <button role="tab" aria-selected="false" data-tab="handle">URL handle maker</button>
       <button role="tab" aria-selected="false" data-tab="meta">Meta description checker</button>
       <button role="tab" aria-selected="false" data-tab="etitle">Etsy title builder</button>
+      <button role="tab" aria-selected="false" data-tab="dlen">Description checker</button>
       <button role="tab" aria-selected="false" data-tab="profit">Profit calculator</button>
     </nav>
   </div>
@@ -613,6 +620,51 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
   </div>
 </section>
 
+<!-- TOOL 10: description length checker -->
+<section id="dlen" hidden>
+  <div class="grid">
+    <div class="card">
+      <h2>Is your description easy to read?</h2>
+      <p class="sub">Paste a product description. The tool counts words, sentences and reading time, marks long sentences, and checks that buyers can find the size, the material and how to care for the item. It updates as you type.</p>
+      <label for="dItem">What it is <small>(optional, like linen shirt or coffee mug)</small></label>
+      <input id="dItem" placeholder="linen shirt">
+      <label for="dText">Product description</label>
+      <textarea id="dText" style="min-height:260px" placeholder="Paste your product description here."></textarea>
+      <span class="lbl">Check that it has</span>
+      <div class="shots">
+        <label><input type="checkbox" id="dNeedSize" checked> Size or measurements</label>
+        <label><input type="checkbox" id="dNeedMat" checked> Material</label>
+        <label><input type="checkbox" id="dNeedCare" checked> Care</label>
+      </div>
+      <div class="btns">
+        <button class="btn" id="dExBad">Example: needs work</button>
+        <button class="btn ghost" id="dExGood">Example: fixed</button>
+        <button class="btn ghost" id="dClear">Clear</button>
+      </div>
+      <p class="note">Guides used by this tool, not platform rules: sentences over 20 words are marked long and over 25 very long, paragraphs over 60 words are marked as hard to scan, and reading time is counted at 200 words a minute. Untick a box if your item has no size, material or care, like a digital file.</p>
+    </div>
+    <div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="v" id="dWordsK">0</div><div class="l">Words</div></div>
+          <div class="kpi"><div class="v" id="dSentK">0</div><div class="l">Sentences</div></div>
+          <div class="kpi"><div class="v" id="dTimeK">0 sec</div><div class="l">Reading time</div></div>
+        </div>
+        <div id="dBars"></div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>What to fix</h3>
+        <ul class="checks" id="dChecks"></ul>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Your text, marked</h3>
+        <p class="sub" style="margin:0 0 10px"><span class="dkey dlong">long sentence</span> <span class="dkey dvlong">very long sentence</span> <span class="dkey"><u class="dfact">size, material, care words</u></span></p>
+        <div class="dview" id="dView">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- TOOL 2 -->
 <section id="profit" hidden>
   <div class="grid">
@@ -676,6 +728,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
       if(b.dataset.tab==='tags') runTags();
       if(b.dataset.tab==='meta') runMeta();
       if(b.dataset.tab==='etitle') runEtsyTitle();
+      if(b.dataset.tab==='dlen') runDesc();
     });
   });
 
@@ -1639,6 +1692,141 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--taupe);f
     window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'smooth'});
   });
   runEtsyTitle();
+
+  // ---------- description length checker ----------
+  const D_LONG=20, D_VLONG=25, D_PARA=60, D_WPM=200;
+  const dWords = t => (t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[]);
+  const D_UNIT='(?:mm|cm|m|in|inch|inches|ft|ml|l|litre|litres|liter|liters|oz|fl oz|g|kg|lb|lbs)';
+  const D_SIZE=new RegExp(`\\d+(?:[.,]\\d+)?\\s?(?:x\\s?\\d+(?:[.,]\\d+)?\\s?)*${D_UNIT}(?![\\p{L}])|\\d+(?:[.,]\\d+)?\\s?["”]|\\b(?:sizes?|sized|dimensions?|measures?|measured|measurements?|width|height|length|depth|diameter|capacity|xxs|xs|xl|xxl|xxxl|one size|pit to pit|waist|inseam)\\b`,'giu');
+  const D_MAT=/\b(?:made (?:of|from)|materials?|fabric|cotton|organic cotton|linen|wool|merino|cashmere|silk|denim|leather|suede|polyester|nylon|viscose|elastane|spandex|acrylic|bamboo|hemp|wood|wooden|oak|walnut|ash|pine|beech|ceramic|stoneware|porcelain|earthenware|clay|glass|steel|stainless|brass|copper|silver|sterling|gold|gold-plated|aluminium|aluminum|plastic|recycled|resin|paper|cardboard|soy wax|beeswax|wax|cork|rattan|jute|marble|concrete|stone)\b/giu;
+  const D_CARE=/\b(?:care instructions|care guide|wash|washes|washing|washable|machine wash|hand wash|dishwasher|dishwasher-safe|microwave|microwave-safe|oven|freezer|dry clean|tumble|iron|ironing|bleach|wipe|wipe clean|polish|line dry|hang to dry|dry flat|lay flat|cold water|trim the wick)\b|\d+\s?°\s?[cf]?/giu;
+  const D_SALE=/\b(?:best quality|high quality|top quality|premium quality|best|perfect|amazing|awesome|stunning|incredible|must[- ]have|you will love|you'll love|order now|buy now|order yours today|before they are gone|limited time|cheap|guaranteed)\b/giu;
+  const D_CAPS_OK=new Set(['XS','XXS','XL','XXL','XXXL','UK','EU','US','USA','USB','LED','ML','CM','MM','KG','OZ','FSC','GOTS','UV','DIY','FAQ','SPF','TV','PDF','SVG','PNG','JPG','LCD','AC','DC','AA','AAA']);
+  function dSplit(text){
+    // returns list of {t:raw text, sep:after} pieces in reading order; sentence breaks at . ! ? + space, and at line breaks
+    const out=[];
+    text.split(/(\n)/).forEach(chunk=>{
+      if(chunk==='\n'){ out.push({sep:'\n'}); return; }
+      chunk.split(/((?<=[.!?…])\s+)/).forEach((p,i)=>{
+        if(i%2) out.push({sep:p}); else if(p) out.push({t:p});
+      });
+    });
+    return out;
+  }
+  function dFound(text,re){
+    const set=new Map();
+    (text.match(re)||[]).forEach(m=>{ const k=m.toLowerCase().replace(/\s+/g,' ').trim(); if(!set.has(k)) set.set(k,m.trim()); });
+    return [...set.values()];
+  }
+  function dMark(raw){
+    const re=new RegExp(`${D_SIZE.source}|${D_MAT.source}|${D_CARE.source}`,'giu');
+    let out='', last=0, m;
+    while((m=re.exec(raw))){
+      if(!m[0]){ re.lastIndex++; continue; }
+      out+=esc(raw.slice(last,m.index))+`<u class="dfact">${esc(m[0])}</u>`; last=m.index+m[0].length;
+    }
+    return out+esc(raw.slice(last));
+  }
+  function dTime(n){
+    if(!n) return '0 sec';
+    const s=Math.max(1,Math.round(n/D_WPM*60));
+    if(s<60) return `${s} sec`;
+    const m=Math.floor(s/60), r=Math.round((s%60)/10)*10;
+    return r===60 ? `${m+1} min` : r ? `${m} min ${r} sec` : `${m} min`;
+  }
+  function dBar(label,n,max,note,cls){
+    return `<div class="lim"><div class="top"><span>${label}</span><span class="${cls==='over'?'neg':''}">${n}</span></div><div class="bar ${cls}"><i style="width:${Math.min(100,max?n/max*100:0)}%"></i></div><div class="sub">${note}</div></div>`;
+  }
+  function runDesc(){
+    const text=$('dText').value.replace(/\r\n?/g,'\n'), item=$('dItem').value.trim();
+    const ws=dWords(text), n=ws.length;
+    const pieces=dSplit(text);
+    const sents=pieces.filter(p=>p.t && dWords(p.t).length).map(p=>({t:p.t.trim().replace(/^[-*•–]\s*/,''),n:dWords(p.t).length}));
+    $('dWordsK').textContent=n;
+    $('dSentK').textContent=sents.length;
+    $('dTimeK').textContent=dTime(n);
+    const chars=Array.from(text.trim()).length;
+    const longest=sents.reduce((a,s)=>s.n>a.n?s:a,{n:0,t:''});
+    const avg=sents.length? n/sents.length : 0;
+    const lCls= longest.n>D_VLONG?'over':(longest.n>D_LONG?'near':'');
+    const aCls= avg>D_LONG?'over':(avg>15?'near':'');
+    $('dBars').innerHTML = !n ? '<div class="sub">Paste a description or press an example.</div>' :
+      dBar('Longest sentence', `${longest.n} words`, 40, longest.n>D_VLONG?`Very long. Split it into two or three sentences.`:longest.n>D_LONG?'Long. Try to split it.':'Fine. Short sentences are easy to read on a phone.', lCls)+
+      dBar('Average sentence', `${avg.toFixed(1)} words`, 30, avg>D_LONG?'Most sentences are long. Aim for about 10 to 15 words.':avg>15?'A little long. About 10 to 15 words reads easily.':'Easy to read.', aCls)+
+      `<div class="lim"><div class="top"><span>Characters</span><span>${chars}</span></div><div class="sub">Some marketplaces limit description length. Check the help pages of yours.</div></div>`;
+
+    // marked view
+    $('dView').innerHTML = text.trim() ? pieces.map(p=>{
+      if(p.sep!==undefined) return esc(p.sep);
+      const k=dWords(p.t).length;
+      const cls = k>D_VLONG?'dvlong':(k>D_LONG?'dlong':'');
+      return cls ? `<span class="${cls}">${dMark(p.t)}<span class="dn">${k} words</span></span>` : dMark(p.t);
+    }).join('') : '&nbsp;';
+
+    // checks
+    const out={no:[],mid:[],ok:[]};
+    const item2=(state,label,tip)=>out[state].push(`<li class="${state}"><span class="dot"></span><span><b>${esc(label)}</b><br><span class="sub">${esc(tip)}</span></span></li>`);
+    if(!n){ $('dChecks').innerHTML='<li class="mid"><span class="dot"></span><span><b>Waiting for a description</b><br><span class="sub">Paste your text, or press "Example: needs work" to see how it works.</span></span></li>'; return; }
+
+    // length guide
+    if(n<50) item2('mid','Short description',`${n} words. Buyers may not find the answers they need. Add size, material, care and who it is for.`);
+    else if(n>300) item2('mid','Long description',`${n} words. Fine if it is easy to scan: put the main facts first, then short parts with headings or bullet points.`);
+    else item2('ok','Length is fine',`${n} words, about ${dTime(n)} to read.`);
+
+    // long sentences
+    const vlong=sents.filter(s=>s.n>D_VLONG), long=sents.filter(s=>s.n>D_LONG && s.n<=D_VLONG);
+    const first5=s=>{ const w=dWords(s.t); return w.slice(0,6).join(' ')+(w.length>6?' ...':''); };
+    if(vlong.length) item2('no',`${vlong.length} very long sentence${vlong.length>1?'s':''}`,`${vlong.map(s=>`"${first5(s)}" (${s.n} words)`).join('; ')}. Split each one where you use "and", "because" or a comma.`);
+    if(long.length) item2('mid',`${long.length} long sentence${long.length>1?'s':''}`,`${long.map(s=>`"${first5(s)}" (${s.n} words)`).join('; ')}. Try to split them.`);
+    if(!vlong.length && !long.length) item2('ok','No long sentences',`Every sentence is ${D_LONG} words or less.`);
+
+    // paragraphs
+    const paras=text.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+    const walls=paras.filter(p=>!/\n/.test(p) && dWords(p).length>D_PARA);
+    if(walls.length) item2('mid','Wall of text',`${walls.length} paragraph${walls.length>1?'s':''} over ${D_PARA} words with no line breaks. Many buyers scan on a phone. Break it into short parts, or use bullet points for the facts.`);
+    else if(n>=50) item2('ok','Easy to scan','No long blocks of text.');
+
+    // first sentence says what it is
+    const fs=sents[0]?sents[0].t.toLowerCase():'';
+    if(item){
+      const iw=dWords(item.toLowerCase());
+      if(iw.length && iw.every(w=>fs.includes(w))) item2('ok','First sentence says what it is',`"${item}" is in the first sentence. Buyers, Google and AI answers see right away what you sell.`);
+      else if(iw.length && iw.some(w=>fs.includes(w))) item2('mid','First sentence only partly says what it is',`Only part of "${item}" is in the first sentence. Start with a plain sentence that says what the item is.`);
+      else item2('no','First sentence does not say what it is',`"${item}" is not in the first sentence. Start with a plain sentence that says what the item is, like "A relaxed linen shirt in sage green."`);
+    } else item2('mid','Add "What it is" to check the start','Type what the item is, and the tool checks that your first sentence says it. A clear first sentence helps buyers, Google and AI answers.');
+
+    // facts
+    const facts=[
+      {box:'dNeedSize',re:D_SIZE,name:'size or measurements',tip:'Add the size in numbers with units, like "30 cm tall" or "56 cm pit to pit", or a size range like "XS to XL".'},
+      {box:'dNeedMat',re:D_MAT,name:'material',tip:'Say what it is made of, like "100% linen" or "stoneware with a food-safe glaze".'},
+      {box:'dNeedCare',re:D_CARE,name:'care',tip:'Say how to look after it, like "machine wash at 30°C" or "dishwasher safe".'}
+    ];
+    facts.forEach(f=>{
+      if(!$(f.box).checked) return;
+      const found=dFound(text,f.re);
+      const Name=f.name[0].toUpperCase()+f.name.slice(1);
+      if(found.length) item2('ok',`${Name} found`,`Found: ${found.slice(0,6).join(', ')}${found.length>6?' and more':''}.`);
+      else item2('no',`No ${f.name} words`,f.tip);
+    });
+
+    // sales words, caps, !!!
+    const sale=dFound(text,D_SALE);
+    if(sale.length) item2('mid','Sales words',`${sale.join(', ')}. These say nothing a buyer can check. Swap each for a fact, like the material, size or how it is made.`);
+    const caps=[...new Set(ws.filter(w=>w.replace(/[^\p{L}]/gu,'').length>=3 && w===w.toUpperCase() && /\p{Lu}/u.test(w) && !D_CAPS_OK.has(w)))];
+    if(caps.length) item2('mid','Words in capital letters',`${caps.slice(0,8).join(', ')}. Capitals read like shouting. Write them in normal case.`);
+    const bangs=(text.match(/!/g)||[]).length;
+    if(bangs>1) item2('mid',`${bangs} exclamation marks`,'One is plenty. Let the facts do the work.');
+
+    $('dChecks').innerHTML=out.no.join('')+out.mid.join('')+out.ok.join('');
+  }
+  ['dText','dItem'].forEach(id=>$(id).addEventListener('input',runDesc));
+  ['dNeedSize','dNeedMat','dNeedCare'].forEach(id=>$(id).addEventListener('change',runDesc));
+  const D_BAD='This is the most amazing shirt you will ever own and it is perfect for every occasion because it looks great with jeans, with shorts and with smart trousers and you can wear it to work, to the beach or out to dinner with friends and family!!! It is BEST QUALITY and really soft and comfortable and we know you will love it as much as we do so order yours today before they are gone.';
+  const D_GOOD='A relaxed linen shirt in sage green, made from 100% washed linen. It feels soft from the first wear and gets softer with every wash.\n\nFit and size\n- Relaxed fit with a straight hem.\n- Sizes XS to XL. Size M measures 56 cm pit to pit and 74 cm long.\n- The model is 178 cm tall and wears size M.\n\nDetails\n- Shell buttons and one chest pocket.\n- Made to order in our studio and sent in 3 to 5 working days.\n\nCare\n- Machine wash at 30°C with similar colours.\n- Hang to dry. Iron on medium heat while still a little damp.';
+  $('dExBad').addEventListener('click',()=>{ $('dItem').value='linen shirt'; $('dText').value=D_BAD; ['dNeedSize','dNeedMat','dNeedCare'].forEach(id=>$(id).checked=true); runDesc(); });
+  $('dExGood').addEventListener('click',()=>{ $('dItem').value='linen shirt'; $('dText').value=D_GOOD; ['dNeedSize','dNeedMat','dNeedCare'].forEach(id=>$(id).checked=true); runDesc(); });
+  $('dClear').addEventListener('click',()=>{ $('dItem').value=''; $('dText').value=''; runDesc(); });
+  runDesc();
 
 })();
 </script>
